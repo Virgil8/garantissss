@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin – Garant'is</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    .nav-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(2px);
+      z-index:80;
+      display:none;
+    }
+    .admin-shell{ max-width:960px; margin:40px auto; padding:24px; }
+    .admin-card{
+      background:linear-gradient(150deg,#ffffff 0%,#fffdf5 100%);
+      border:1px solid rgba(var(--glow),0.18);
+      border-radius:16px;
+      box-shadow:var(--shadow-card),0 24px 48px rgba(0,0,0,0.12);
+      padding:20px; margin-bottom:20px;
+    }
+    .admin-title{margin:0 0 8px;font-size:1.1rem;font-weight:700;color:var(--accent-dark)}
+    .admin-desc{color:var(--text-dim);margin:0 0 16px;font-weight:500}
+    .admin-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width:900px){.admin-grid{grid-template-columns:repeat(3,1fr)}}
+    .admin-field{display:flex;flex-direction:column}
+    .admin-label{font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text-main)}
+    .admin-input{
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(0,0,0,0.15);
+      background:#fff;
+      color:var(--text-main);
+      padding:10px 12px;
+      font-size:14px;
+      font-weight:500
+    }
+    .admin-input:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(22,163,74,0.25);
+      outline:none
+    }
+    .admin-actions{margin-top:16px;text-align:right}
+    .btn-save{
+      background: radial-gradient(circle at 0% 0%, var(--accent) 0%, var(--accent-light) 100%);
+      color:#fff; font-size:14px; font-weight:600; padding:12px 16px;
+      border-radius:8px; border:none; cursor:pointer;
+      box-shadow:0 16px 36px rgba(var(--glow),0.5), 0 4px 12px rgba(0,0,0,0.6);
+      text-decoration:none !important;
+    }
+    .btn-save:hover{ transform:translateY(-2px) }
+    .history-list{
+      background:var(--bg-page);
+      border:1px solid rgba(var(--glow),0.18);
+      border-radius:10px;
+      padding:16px;
+      max-height:260px;
+      overflow-y:auto;
+      font-size:13px;
+      font-weight:500
+    }
+    .history-item{ border-bottom:1px solid rgba(0,0,0,0.06); padding:12px 0 }
+    .history-item:last-child{ border-bottom:none }
+    #loginOverlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(8px);
+      display:flex;
+      align-items:center;
+      justify-content:center
+    }
+    .login-box{
+      background: radial-gradient(circle at 20% 20%, var(--accent-dark) 0%, var(--accent-deep) 60%, var(--bg-header) 100%);
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:16px;
+      box-shadow:0 24px 48px rgba(0,0,0,0.6);
+      padding:24px;
+      width:320px;
+      text-align:center
+    }
+    .login-box h1{margin:0 0 10px; font-size:1rem}
+    .login-input{
+      width:100%;
+      border-radius:6px;
+      border:1px solid rgba(255,255,255,0.25);
+      background:rgba(0,0,0,0.4);
+      color:#fff;
+      padding:10px 12px;
+      margin-bottom:12px
+    }
+    .login-btn{width:100%}
+    .error-text{color:#ef4444;font-weight:600}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-text">
+          <div class="brand-name">Garant'is — Admin</div>
+          <div class="brand-tagline">Réglages internes</div>
+        </div>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span class="line"></span></button>
+      <nav class="main-nav" id="mainNav">
+        <a class="cta-small" href="index.html">← Retour au site</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <div id="loginOverlay">
+    <div class="login-box">
+      <h1>Accès administrateur</h1>
+      <p>Veuillez entrer le mot de passe interne.</p>
+      <input id="adminPwd" class="login-input" type="password" placeholder="Mot de passe" />
+      <button class="btn-save login-btn" id="loginBtn">Entrer</button>
+      <div id="loginError" class="error-text" style="display:none; margin-top:12px; text-align:left;">Mot de passe incorrect.</div>
+    </div>
+  </div>
+
+  <!-- Admin UI -->
+  <div class="admin-shell" id="adminShell" style="display:none;">
+
+    <!-- Paramètres généraux -->
+    <div class="admin-card">
+      <h2 class="admin-title">Paramètres du site</h2>
+      <p class="admin-desc">Choisissez le thème et ajustez les taux + capital disponible.</p>
+
+      <div class="admin-grid">
+        <div class="admin-field" style="grid-column:1/-1">
+          <label class="admin-label" for="adminTheme">Thème du site</label>
+          <select id="adminTheme" class="admin-input">
+            <option value="green">Vert / Or</option>
+            <option value="indigo">Indigo</option>
+            <option value="blue">Bleu</option>
+          </select>
+        </div>
+
+        <div class="admin-field">
+          <label class="admin-label" for="adminTaux24">Taux 24h (%)</label>
+          <input id="adminTaux24" class="admin-input" type="number" min="1" max="50" step="1" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="adminTaux48">Taux 48h (%)</label>
+          <input id="adminTaux48" class="admin-input" type="number" min="1" max="50" step="1" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="adminTaux72">Taux 72h (%)</label>
+          <input id="adminTaux72" class="admin-input" type="number" min="1" max="50" step="1" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="adminCapital">Capital disponible (€)</label>
+          <input id="adminCapital" class="admin-input" type="number" min="0" step="50" />
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button class="btn-save" id="saveConfigBtn">Enregistrer</button>
+      </div>
+      <div id="saveStatus" style="font-size:13px;color:var(--accent-dark);font-weight:600;margin-top:12px;display:none;">
+        Modifications enregistrées.
+      </div>
+
+      <div class="admin-card" style="margin-top:16px;">
+        <h2 class="admin-title">Simulation interne</h2>
+        <div class="admin-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="admin-field">
+            <label class="admin-label" for="simMontant">Montant (€)</label>
+            <input id="simMontant" class="admin-input" type="number" min="50" max="1000" step="50" value="500" />
+          </div>
+          <div class="admin-field">
+            <label class="admin-label" for="simDuree">Durée</label>
+            <select id="simDuree" class="admin-input">
+              <option value="24h">24h</option>
+              <option value="48h">48h</option>
+              <option value="72h">72h</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn-save" id="simAdvanceBtn">Simuler l’opération</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Textes du site -->
+    <div class="admin-card">
+      <h2 class="admin-title">Textes du site</h2>
+      <p class="admin-desc">
+        Choisissez une section, modifiez les textes souhaités, puis enregistrez.
+        Si un champ est laissé vide, le texte d’origine du site sera utilisé.
+      </p>
+
+      <div class="admin-field" style="max-width:380px;">
+        <label class="admin-label" for="textSection">Section du site</label>
+        <select id="textSection" class="admin-input">
+          <option value="">— Choisir une section —</option>
+          <!-- Options ajoutées en JavaScript -->
+        </select>
+      </div>
+
+      <div id="textFieldsContainer" style="margin-top:16px; display:none;"></div>
+
+      <div class="admin-actions" id="textActions" style="display:none;">
+        <button class="btn-save" id="saveTextsBtn">Enregistrer cette section</button>
+      </div>
+
+      <div id="textSaveStatus"
+           style="font-size:13px;color:var(--accent-dark);
+                  font-weight:600;margin-top:12px;display:none;">
+        Textes enregistrés. Rechargez la page concernée pour voir le résultat.
+      </div>
+    </div>
+
+    <!-- Historique -->
+    <div class="admin-card">
+      <h2 class="admin-title">Historique interne</h2>
+      <p class="admin-desc">Derniers ajustements et opérations.</p>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <script>
+    // Thème
+    (function(){
+      const t = localStorage.getItem('garantisTheme') || 'green';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+
+    // Burger + overlay
+    (function(){
+      const burger = document.getElementById('burgerBtn');
+      const nav = document.getElementById('mainNav');
+      if (!burger || !nav) return;
+
+      let overlay = document.querySelector('.nav-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'nav-overlay';
+        document.body.appendChild(overlay);
+      }
+
+      function openMenu(){
+        nav.classList.add('open');
+        overlay.style.display='block';
+      }
+      function closeMenu(){
+        nav.classList.remove('open');
+        overlay.style.display='none';
+      }
+
+      burger.addEventListener('click', ()=>{
+        if(nav.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay.addEventListener('click', closeMenu);
+      nav.querySelectorAll('a').forEach(a=>{
+        a.addEventListener('click', closeMenu);
+      });
+    })();
+
+    const ADMIN_PASSWORD = "garantis-admin"; // à ajuster
+
+    function loadConfig(){
+      const raw = localStorage.getItem('garantisConfig');
+      if(!raw) return { taux24:10, taux48:20, taux72:30, capital:10000, history:[] };
+      try{
+        const c=JSON.parse(raw);
+        return {
+          taux24:c.taux24??10,
+          taux48:c.taux48??20,
+          taux72:c.taux72??30,
+          capital:c.capital??10000,
+          history:c.history??[]
+        };
+      }catch(e){
+        return { taux24:10, taux48:20, taux72:30, capital:10000, history:[] };
+      }
+    }
+    function saveConfig(cfg){
+      localStorage.setItem('garantisConfig', JSON.stringify(cfg));
+    }
+
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('garantis-bc') : null;
+    function broadcastRefresh(payload){
+      if(bc) bc.postMessage(payload);
+      localStorage.setItem('garantisConfigUpdated', String(Date.now()));
+    }
+
+    const loginOverlay=document.getElementById('loginOverlay');
+    const adminShell=document.getElementById('adminShell');
+    const loginBtn=document.getElementById('loginBtn');
+    const adminPwd=document.getElementById('adminPwd');
+    const loginError=document.getElementById('loginError');
+
+    const adminTheme=document.getElementById('adminTheme');
+    const adminTaux24=document.getElementById('adminTaux24');
+    const adminTaux48=document.getElementById('adminTaux48');
+    const adminTaux72=document.getElementById('adminTaux72');
+    const adminCapital=document.getElementById('adminCapital');
+    const saveBtn=document.getElementById('saveConfigBtn');
+    const saveStatus=document.getElementById('saveStatus');
+    const historyList=document.getElementById('historyList');
+    const simMontant=document.getElementById('simMontant');
+    const simDuree=document.getElementById('simDuree');
+    const simAdvanceBtn=document.getElementById('simAdvanceBtn');
+
+    loginBtn.addEventListener('click', ()=>{
+      if (adminPwd.value===ADMIN_PASSWORD){
+        loginOverlay.style.display='none';
+        adminShell.style.display='block';
+        hydrateUI();
+      } else {
+        loginError.style.display='block';
+      }
+    });
+
+    function hydrateUI(){
+      const c=loadConfig();
+      adminTheme.value = localStorage.getItem('garantisTheme') || 'green';
+      adminTaux24.value=c.taux24;
+      adminTaux48.value=c.taux48;
+      adminTaux72.value=c.taux72;
+      adminCapital.value=c.capital;
+      renderHistory(c.history);
+    }
+
+    function renderHistory(hist){
+      historyList.innerHTML="";
+      if(!hist||!hist.length){
+        historyList.innerHTML="<div class='history-item'><div class='history-text'>Aucune activité récente.</div></div>";
+        return;
+      }
+      hist.forEach(item=>{
+        const row=document.createElement('div');
+        row.className='history-item';
+        row.innerHTML=`<div class="history-date">${item.date}</div><div class="history-text">${item.message}</div>`;
+        historyList.appendChild(row);
+      });
+    }
+
+    saveBtn.addEventListener('click', ()=>{
+      const c=loadConfig();
+      c.taux24=parseFloat(adminTaux24.value||'0');
+      c.taux48=parseFloat(adminTaux48.value||'0');
+      c.taux72=parseFloat(adminTaux72.value||'0');
+      c.capital=parseFloat(adminCapital.value||'0');
+      c.history=c.history||[];
+      c.history.unshift({
+        date:new Date().toLocaleString('fr-FR'),
+        message:`Taux mis à jour → 24h:${c.taux24}% • 48h:${c.taux48}% • 72h:${c.taux72}% • Capital:${c.capital} €`
+      });
+      saveConfig(c);
+
+      const theme = adminTheme.value;
+      localStorage.setItem('garantisTheme', theme);
+      document.documentElement.setAttribute('data-theme', theme);
+
+      hydrateUI();
+      saveStatus.style.display='block';
+      setTimeout(()=>saveStatus.style.display='none', 1600);
+
+      broadcastRefresh({type:'refresh', theme});
+      if (window.opener && window.opener.refreshConfig) window.opener.refreshConfig();
+    });
+
+    simAdvanceBtn.addEventListener('click', ()=>{
+      const c=loadConfig();
+      const m=Math.max(0, parseFloat(simMontant.value||'0'));
+      c.capital=Math.max(0,(c.capital||0)-m);
+      c.history=c.history||[];
+      c.history.unshift({
+        date:new Date().toLocaleString('fr-FR'),
+        message:`Avance ${simDuree.value} accordée : ${m} € • Capital restant: ${c.capital} €`
+      });
+      saveConfig(c);
+      hydrateUI();
+      simAdvanceBtn.textContent="OK ✓";
+      setTimeout(()=> simAdvanceBtn.textContent="Simuler l’opération", 1200);
+
+      broadcastRefresh({type:'refresh'});
+      if (window.opener && window.opener.refreshConfig) window.opener.refreshConfig();
+    });
+
+    if(bc){
+      bc.onmessage = (ev)=>{
+        if(ev?.data?.type==='refresh'){ hydrateUI(); }
+      };
+    }
+    window.addEventListener('storage', (e)=>{
+      if(e.key==='garantisConfigUpdated'){ hydrateUI(); }
+    });
+
+    // -------- Éditeur de textes par section (garantisTexts) --------
+    (function () {
+      // Textes d'origine (HTML) – utilisés si aucun texte personnalisé enregistré
+      const DEFAULT_TEXTS = {
+        home_hero_title:
+          "Besoin d’un prêt de caution rapide&nbsp;?<br/>Jusqu’à <span class=\"accent\">1&nbsp;000&nbsp;€</span> rendus disponibles tout de suite",
+        home_hero_sub:
+          "Jusqu’à 1&nbsp;000&nbsp;€ par demande pour une caution de matériel, salle ou véhicule de location. " +
+          "Garant'is vous avance le capital pour 24h, 48h ou 72h selon votre besoin. " +
+          "Les frais sont réglés immédiatement lors de votre demande, les fonds sont mis à disposition " +
+          "en jours ouvrés par mandat SEPA, puis récupérés au terme du délai choisi parmi les formules.",
+        home_hero_btn_simuler: "Simuler mon coût",
+        home_hero_details:
+          "Fonds disponibles immédiatement (jours ouvrés)<span class=\"dot\">•</span>" +
+          "Mandat SEPA signé<span class=\"dot\">•</span>" +
+          "Paiement CB nominative",
+
+        pillar_imm_title: "Immédiat",
+        pillar_imm_desc: "Mise à disposition rapide des fonds, jours ouvrés.",
+        pillar_sec_title: "Sécurisé",
+        pillar_sec_desc: "Paiement CB nominative / virement + mandat SEPA.",
+        pillar_trans_title: "Transparent",
+        pillar_trans_desc: "Total dû affiché à l’avance. Pas de surprise.",
+
+        process_title: "Comment ça marche ?",
+        process_step1_title: "Vous simulez",
+        process_step1_desc: "Choisissez un montant (jusqu’à 1 000 €) et 24h / 48h / 72h.",
+        process_step2_title: "Vous validez",
+        process_step2_desc: "Coordonnées + mandat SEPA + paiement des frais.",
+        process_step3_title: "Fonds disponibles",
+        process_step3_desc:
+          "Mise à disposition rapide (jours ouvrés), récupération à l’échéance par mandat SEPA.",
+        process_cta: "Commencer la simulation",
+
+        simu_title: "Simuler mon coût",
+        simu_intro: "Choisissez votre montant et la durée souhaitée pour estimer les frais appliqués.",
+        simu_btn_calculer: "Calculer",
+        simu_res_label_montant: "Vous recevez immédiatement",
+        simu_res_label_frais: "Frais (payés maintenant)",
+        simu_res_label_total: "Total dû",
+        simu_res_note:
+          "CB nominative ou virement • Mandat SEPA • Sous réserve d’acceptation et capital disponible",
+        simu_btn_continuer: "Continuer la demande sécurisée",
+        simu_secure_note: "Paiement immédiat • Mandat SEPA signé • Vérification jours ouvrés",
+
+        packs_title: "Nos offres disponibles",
+        pack24_name: "Avance caution 24h",
+        pack24_desc: "Durée fixe 24 heures",
+        pack24_btn: "Choisir 24h",
+
+        pack48_name: "Avance caution 48h",
+        pack48_desc: "Durée fixe 48 heures",
+        pack48_btn: "Choisir 48h",
+
+        pack72_name: "Avance caution 72h",
+        pack72_desc: "Durée fixe 72 heures",
+        pack72_btn: "Choisir 72h",
+
+        packs_legal:
+          "* Si jour ouvré • Le taux appliqué est fixé par Garant'is conformément aux dispositions légales.",
+
+        apropos_title: "À propos de Garant'is",
+        apropos_l1: "Garant'is SAS",
+        apropos_l2: "SIREN 990&nbsp;323&nbsp;859 — Code APE 6619B",
+        apropos_l3: "Siège social : 60 rue François 1er, 75008 Paris, FRANCE",
+        apropos_l4: "Courtage en crédit et financement.",
+        apropos_l5: "Sous réserve d’acceptation et de capital disponible.",
+        apropos_note: "Service réservé aux personnes majeures.",
+
+        demande_title: "Finaliser ma demande",
+        demande_intro:
+          "Indiquez le montant, la durée et vos coordonnées. Vous recevrez votre mandat SEPA et le lien de paiement sécurisé.",
+        demande_mandat_title: "Mandat SEPA & accord",
+        demande_mandat_desc:
+          "Un mandat de prélèvement SEPA sera généré à partir de vos informations puis envoyé pour signature électronique.",
+        demande_btn_envoyer: "Envoyer ma demande",
+        demande_footer_note:
+          "Données confidentielles • Majeur(e) uniquement • Sous réserve d’acceptation."
+      };
+
+      const TEXT_SECTIONS = [
+        {
+          id: 'home_hero',
+          label: 'Accueil – Bloc héros (haut de page)',
+          fields: [
+            { key: 'home_hero_title',       label: 'Titre principal' },
+            { key: 'home_hero_sub',         label: 'Paragraphe sous le titre' },
+            { key: 'home_hero_btn_simuler', label: 'Texte du bouton principal' },
+            { key: 'home_hero_details',     label: 'Petite phrase sous le bouton' }
+          ]
+        },
+        {
+          id: 'home_pillars',
+          label: 'Accueil – 3 piliers (Immédiat / Sécurisé / Transparent)',
+          fields: [
+            { key: 'pillar_imm_title',   label: 'Pilier 1 – Titre' },
+            { key: 'pillar_imm_desc',    label: 'Pilier 1 – Texte' },
+            { key: 'pillar_sec_title',   label: 'Pilier 2 – Titre' },
+            { key: 'pillar_sec_desc',    label: 'Pilier 2 – Texte' },
+            { key: 'pillar_trans_title', label: 'Pilier 3 – Titre' },
+            { key: 'pillar_trans_desc',  label: 'Pilier 3 – Texte' }
+          ]
+        },
+        {
+          id: 'home_process',
+          label: 'Accueil – Bloc "Comment ça marche ?"',
+          fields: [
+            { key: 'process_title',       label: 'Titre du bloc' },
+            { key: 'process_step1_title', label: 'Étape 1 – Titre' },
+            { key: 'process_step1_desc',  label: 'Étape 1 – Texte' },
+            { key: 'process_step2_title', label: 'Étape 2 – Titre' },
+            { key: 'process_step2_desc',  label: 'Étape 2 – Texte' },
+            { key: 'process_step3_title', label: 'Étape 3 – Titre' },
+            { key: 'process_step3_desc',  label: 'Étape 3 – Texte' },
+            { key: 'process_cta',         label: 'Bouton "Commencer la simulation"' }
+          ]
+        },
+        {
+          id: 'home_simu',
+          label: 'Accueil – Bloc simulateur',
+          fields: [
+            { key: 'simu_title',             label: 'Titre du bloc' },
+            { key: 'simu_intro',             label: 'Texte d’intro' },
+            { key: 'simu_btn_calculer',      label: 'Bouton "Calculer"' },
+            { key: 'simu_res_label_montant', label: 'Libellé "Vous recevez immédiatement"' },
+            { key: 'simu_res_label_frais',   label: 'Libellé "Frais (payés maintenant)"' },
+            { key: 'simu_res_label_total',   label: 'Libellé "Total dû"' },
+            { key: 'simu_res_note',          label: 'Note sous le résultat' },
+            { key: 'simu_btn_continuer',     label: 'Bouton "Continuer la demande sécurisée"' },
+            { key: 'simu_secure_note',       label: 'Note de sécurité' }
+          ]
+        },
+        {
+          id: 'packs',
+          label: 'Offres – cartes 24h / 48h / 72h',
+          fields: [
+            { key: 'packs_title', label: 'Titre "Nos offres disponibles"' },
+
+            { key: 'pack24_name', label: 'Carte 24h – Titre' },
+            { key: 'pack24_desc', label: 'Carte 24h – Sous-titre' },
+            { key: 'pack24_btn',  label: 'Carte 24h – Bouton' },
+
+            { key: 'pack48_name', label: 'Carte 48h – Titre' },
+            { key: 'pack48_desc', label: 'Carte 48h – Sous-titre' },
+            { key: 'pack48_btn',  label: 'Carte 48h – Bouton' },
+
+            { key: 'pack72_name', label: 'Carte 72h – Titre' },
+            { key: 'pack72_desc', label: 'Carte 72h – Sous-titre' },
+            { key: 'pack72_btn',  label: 'Carte 72h – Bouton' },
+
+            { key: 'packs_legal', label: 'Phrase légale sous les cartes' }
+          ]
+        },
+        {
+          id: 'apropos',
+          label: 'Bloc "À propos"',
+          fields: [
+            { key: 'apropos_title', label: 'Titre' },
+            { key: 'apropos_l1',    label: 'Ligne 1' },
+            { key: 'apropos_l2',    label: 'Ligne 2' },
+            { key: 'apropos_l3',    label: 'Ligne 3' },
+            { key: 'apropos_l4',    label: 'Ligne 4' },
+            { key: 'apropos_l5',    label: 'Ligne 5' },
+            { key: 'apropos_note',  label: 'Note en bas' }
+          ]
+        },
+        {
+          id: 'demande_form',
+          label: 'Page Demande – bloc formulaire',
+          fields: [
+            { key: 'demande_title',       label: 'Titre de la page' },
+            { key: 'demande_intro',       label: 'Texte d’intro' },
+            { key: 'demande_btn_envoyer', label: 'Bouton "Envoyer ma demande"' },
+            { key: 'demande_footer_note', label: 'Petite phrase en bas' }
+          ]
+        },
+        {
+          id: 'demande_mandat',
+          label: 'Page Demande – bloc mandat SEPA',
+          fields: [
+            { key: 'demande_mandat_title', label: 'Titre bloc mandat' },
+            { key: 'demande_mandat_desc',  label: 'Texte bloc mandat' }
+          ]
+        }
+      ];
+
+      function loadTexts() {
+        try {
+          return JSON.parse(localStorage.getItem('garantisTexts')) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveTexts(obj) {
+        localStorage.setItem('garantisTexts', JSON.stringify(obj));
+      }
+
+      const selectSection   = document.getElementById('textSection');
+      const fieldsContainer = document.getElementById('textFieldsContainer');
+      const saveBtnTexts    = document.getElementById('saveTextsBtn');
+      const actions         = document.getElementById('textActions');
+      const status          = document.getElementById('textSaveStatus');
+
+      if (!selectSection || !fieldsContainer || !saveBtnTexts) return;
+
+      // Remplir le menu des sections
+      TEXT_SECTIONS.forEach(function (sec) {
+        const opt = document.createElement('option');
+        opt.value = sec.id;
+        opt.textContent = sec.label;
+        selectSection.appendChild(opt);
+      });
+
+      // Quand on change de section
+      selectSection.addEventListener('change', function () {
+        const id = selectSection.value;
+        fieldsContainer.innerHTML = '';
+        if (!id) {
+          fieldsContainer.style.display = 'none';
+          actions.style.display = 'none';
+          return;
+        }
+
+        const sec   = TEXT_SECTIONS.find(function (s) { return s.id === id; });
+        const texts = loadTexts();
+        if (!sec) return;
+
+        sec.fields.forEach(function (f) {
+          const wrap   = document.createElement('div');
+          wrap.className = 'admin-field';
+
+          const label  = document.createElement('label');
+          label.className = 'admin-label';
+          label.textContent = f.label;
+
+          const ta     = document.createElement('textarea');
+          ta.className = 'admin-input';
+          ta.style.minHeight = '70px';
+          ta.dataset.textKey = f.key;
+
+          // Valeur pré-remplie : perso > défaut > vide
+          ta.value = (texts[f.key] !== undefined && texts[f.key] !== null && texts[f.key] !== '')
+            ? texts[f.key]
+            : (DEFAULT_TEXTS[f.key] || '');
+
+          wrap.appendChild(label);
+          wrap.appendChild(ta);
+          fieldsContainer.appendChild(wrap);
+        });
+
+        fieldsContainer.style.display = 'block';
+        actions.style.display = 'block';
+      });
+
+      // Enregistrer tous les textes de la section
+      saveBtnTexts.addEventListener('click', function () {
+        const texts = loadTexts();
+        const textareas = fieldsContainer.querySelectorAll('textarea[data-text-key]');
+        textareas.forEach(function (ta) {
+          const key = ta.dataset.textKey;
+          const val = ta.value.trim();
+          if (val) {
+            texts[key] = val;       // override
+          } else {
+            delete texts[key];      // vide = retour au texte d’origine
+          }
+        });
+        saveTexts(texts);
+        status.style.display = 'block';
+        setTimeout(function () { status.style.display = 'none'; }, 1800);
+      });
+    })();
+  </script>
+</body>
+</html>

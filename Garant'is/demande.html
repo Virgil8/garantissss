@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demande de financement – Garant'is</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    .nav-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(2px);
+      z-index:80;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-text">
+          <div class="brand-name">Garant'is</div>
+        </div>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span class="line"></span></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#apropos">À propos</a>
+        <a href="simuler.html">Simuler</a>
+        <a href="simulateur.html#packs">Nos offres</a>
+        <a class="cta-small" href="demande.html">Demander un prêt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Formulaire -->
+  <section class="demande-section">
+    <div class="container demande-inner">
+      <div class="demande-card">
+        <h2 data-edit-key="demande_title">Finaliser ma demande</h2>
+        <p style="color:var(--text-dim);font-size:14px;font-weight:500;margin:0 0 16px;"
+           data-edit-key="demande_intro">
+          Indiquez le montant, la durée et vos coordonnées. Vous recevrez votre mandat SEPA et le lien de paiement sécurisé.
+        </p>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="input-label" for="nomClient">Nom complet</label>
+            <input id="nomClient" class="input-field" type="text" placeholder="Nom Prénom"/>
+          </div>
+          <div class="form-field">
+            <label class="input-label" for="emailClient">Email</label>
+            <input id="emailClient" class="input-field" type="email" placeholder="exemple@email.com"/>
+          </div>
+          <div class="form-field">
+            <label class="input-label" for="telClient">Téléphone</label>
+            <input id="telClient" class="input-field" type="tel" placeholder="+33 ..."/>
+          </div>
+          <div class="form-field">
+            <label class="input-label" for="montantSouhaite">Montant souhaité (€)</label>
+            <input id="montantSouhaite" class="input-field" type="number" min="100" max="1000" step="50" placeholder="ex: 500"/>
+          </div>
+          <div class="form-field">
+            <label class="input-label" for="dureeChoisie">Durée</label>
+            <select id="dureeChoisie" class="input-field">
+              <option value="24h">24h</option>
+              <option value="48h">48h</option>
+              <option value="72h">72h</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="input-label" for="usageClient">Usage</label>
+            <select id="usageClient" class="input-field">
+              <option value="location-logement">Location de salle/logement</option>
+              <option value="location-materiel">Location de matériel</option>
+              <option value="location-vehicule">Location de véhicule</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-top:16px;">
+          <label class="input-label" for="devDevis">Joindre le devis de location (PDF/JPG)</label>
+          <input id="devDevis" class="input-field field-file" type="file" accept=".pdf,.jpg,.jpeg,.png"/>
+        </div>
+        <div class="form-field" style="margin-top:8px;">
+          <label class="input-label" for="devFacture">Joindre la facture (si disponible)</label>
+          <input id="devFacture" class="input-field field-file" type="file" accept=".pdf,.jpg,.jpeg,.png"/>
+        </div>
+
+        <div class="mandat-block">
+          <div class="mandat-title" data-edit-key="demande_mandat_title">Mandat SEPA & accord</div>
+          <div class="mandat-desc" data-edit-key="demande_mandat_desc">
+            Un mandat de prélèvement SEPA sera généré à partir de vos informations puis envoyé pour signature électronique.
+          </div>
+        </div>
+
+        <a id="envoyerDemandeBtn" class="btn-primary" style="width:100%;margin-top:16px;"
+           href="#" data-edit-key="demande_btn_envoyer">
+          Envoyer ma demande
+        </a>
+        <div style="font-size:12px;color:var(--text-dim);text-align:center;margin-top:12px;"
+             data-edit-key="demande_footer_note">
+          Données confidentielles • Majeur(e) uniquement • Sous réserve d’acceptation.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <div class="footer-brand" data-edit-key="footer_brand_demande">Garant'is</div>
+        <div class="footer-small" data-edit-key="footer_copyright_demande">
+          © 2025 Garant'is — Tous droits réservés
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-small">
+          <a href="politique-confidentialite.html" data-edit-key="footer_link_confidentialite_demande">
+            Politique de confidentialité
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // -------- Application des textes éditables --------
+    (function () {
+      let texts = {};
+      try {
+        texts = JSON.parse(localStorage.getItem('garantisTexts')) || {};
+      } catch (e) {
+        texts = {};
+      }
+
+      document.querySelectorAll('[data-edit-key]').forEach(function (el) {
+        const key = el.getAttribute('data-edit-key');
+        if (texts[key]) {
+          el.innerHTML = texts[key];
+        }
+      });
+    })();
+
+    // Thème
+    (function(){
+      const t = localStorage.getItem('garantisTheme') || 'green';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+
+    // Burger + overlay
+    (function(){
+      const burger = document.getElementById('burgerBtn');
+      const nav = document.getElementById('mainNav');
+      if(!burger || !nav) return;
+
+      let overlay = document.querySelector('.nav-overlay');
+      if(!overlay){
+        overlay = document.createElement('div');
+        overlay.className = 'nav-overlay';
+        document.body.appendChild(overlay);
+      }
+
+      function openMenu(){
+        nav.classList.add('open');
+        overlay.style.display='block';
+      }
+      function closeMenu(){
+        nav.classList.remove('open');
+        overlay.style.display='none';
+      }
+
+      burger.addEventListener('click', ()=>{
+        if(nav.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay.addEventListener('click', closeMenu);
+      nav.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
+    })();
+
+    // Pré-sélection ?duree=
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const d = params.get('duree');
+      if(d && ['24h','48h','72h'].includes(d)){
+        const sel = document.getElementById('dureeChoisie');
+        if(sel) sel.value = d;
+      }
+    })();
+
+    // Démo submit
+    document.getElementById('envoyerDemandeBtn').addEventListener('click', e=>{
+      e.preventDefault();
+      const nom = document.getElementById('nomClient').value.trim();
+      const email = document.getElementById('emailClient').value.trim();
+      const tel = document.getElementById('telClient').value.trim();
+      const montant = document.getElementById('montantSouhaite').value.trim();
+
+      if(!nom || !email || !tel || !montant){
+        alert("Merci de compléter les champs principaux (nom, email, téléphone, montant).");
+        return;
+      }
+
+      alert("Votre demande a bien été prise en compte. Vous recevrez le mandat SEPA et le lien de paiement sécurisé.");
+    });
+  </script>
+</body>
+</html>

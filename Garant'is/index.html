@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Garant'is</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    .nav-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(2px);
+      z-index:80;
+      display:none;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Header / navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-text">
+          <div class="brand-name">Garant'is</div>
+        </div>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Menu">
+        <span class="line"></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#simulateur">Simuler</a>
+        <a href="#packs">Nos offres</a>
+        <a class="cta-small" href="demande.html">Demander un prêt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1 data-edit-key="home_hero_title">
+          Besoin d’un prêt de caution rapide&nbsp;?<br/>
+          Jusqu’à <span class="accent">1&nbsp;000&nbsp;€</span> rendus disponibles tout de suite
+        </h1>
+        <p class="hero-sub" data-edit-key="home_hero_sub">
+          Jusqu’à 1&nbsp;000&nbsp;€ par demande pour une caution de matériel, salle ou véhicule de location.
+          Garant'is vous avance le capital pour 24h, 48h ou 72h selon votre besoin.
+          Les frais sont réglés immédiatement lors de votre demande, les fonds sont mis à disposition
+          en jours ouvrés par mandat SEPA, puis récupérés au terme du délai choisi parmi les formules.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#simulateur" data-edit-key="home_hero_btn_simuler">
+            Simuler mon coût
+          </a>
+          <div class="hero-details" data-edit-key="home_hero_details">
+            <span>Fonds disponibles immédiatement (jours ouvrés)</span><span class="dot">•</span>
+            <span>Mandat SEPA signé</span><span class="dot">•</span>
+            <span>Paiement CB nominative</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 piliers -->
+  <section class="pillars-section">
+    <div class="container pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-title" data-edit-key="pillar_imm_title">Immédiat</div>
+        <div class="pillar-desc" data-edit-key="pillar_imm_desc">
+          Mise à disposition rapide des fonds, jours ouvrés.
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-title" data-edit-key="pillar_sec_title">Sécurisé</div>
+        <div class="pillar-desc" data-edit-key="pillar_sec_desc">
+          Paiement CB nominative / virement + mandat SEPA.
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-title" data-edit-key="pillar_trans_title">Transparent</div>
+        <div class="pillar-desc" data-edit-key="pillar_trans_desc">
+          Total dû affiché à l’avance. Pas de surprise.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="process-section">
+    <div class="container process-inner">
+      <h2 data-edit-key="process_title">Comment ça marche ?</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="process-num">1</div>
+          <div>
+            <div class="process-title" data-edit-key="process_step1_title">Vous simulez</div>
+            <div class="process-desc" data-edit-key="process_step1_desc">
+              Choisissez un montant (jusqu’à 1 000 €) et 24h / 48h / 72h.
+            </div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">2</div>
+          <div>
+            <div class="process-title" data-edit-key="process_step2_title">Vous validez</div>
+            <div class="process-desc" data-edit-key="process_step2_desc">
+              Coordonnées + mandat SEPA + paiement des frais.
+            </div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">3</div>
+          <div>
+            <div class="process-title" data-edit-key="process_step3_title">Fonds disponibles</div>
+            <div class="process-desc" data-edit-key="process_step3_desc">
+              Mise à disposition rapide (jours ouvrés), récupération à l’échéance par mandat SEPA.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="process-cta">
+        <a class="btn-primary big" href="#simulateur" data-edit-key="process_cta">
+          Commencer la simulation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATEUR -->
+  <section id="simulateur" class="simulateur-section">
+    <div class="container simulateur-inner">
+      <div class="simulateur-left">
+        <h2 data-edit-key="simu_title">Simuler mon coût</h2>
+        <p data-edit-key="simu_intro">
+          Choisissez votre montant et la durée souhaitée pour estimer les frais appliqués.
+        </p>
+
+        <label class="input-label">Montant souhaité (€)</label>
+        <input id="inputMontant" class="input-field" type="number" min="100" max="1000" step="50" value="500" />
+        <div id="errMontant" class="error-text" style="display:none;">
+          Montant maximum 1 000 € (minimum 100 €). Merci d’ajuster.
+        </div>
+
+        <label class="input-label">Durée</label>
+        <select id="inputDuree" class="input-field">
+          <option value="24h">24h</option>
+          <option value="48h">48h</option>
+          <option value="72h">72h</option>
+        </select>
+
+        <label class="input-label">Taux appliqué (%)</label>
+        <input id="inputTaux" class="input-field" type="number" value="30" disabled />
+
+        <button id="btnCalcule" class="btn-primary small-btn" data-edit-key="simu_btn_calculer">
+          Calculer
+        </button>
+      </div>
+
+      <div class="simulateur-right" id="simuResult">
+        <div class="result-card">
+          <div class="result-row">
+            <span data-edit-key="simu_res_label_montant">Vous recevez immédiatement</span>
+            <span id="resMontant" class="valeur">500 €</span>
+          </div>
+          <div class="result-row">
+            <span data-edit-key="simu_res_label_frais">Frais (payés maintenant)</span>
+            <span id="resFrais" class="valeur">150 €</span>
+          </div>
+          <div class="result-total">
+            <span data-edit-key="simu_res_label_total">Total dû</span>
+            <span id="resTotal" class="valeur">650 €</span>
+          </div>
+          <div class="result-note" data-edit-key="simu_res_note">
+            CB nominative ou virement • Mandat SEPA • Sous réserve d’acceptation et capital disponible
+          </div>
+          <a id="goDemande" class="btn-secondary" href="#" data-edit-key="simu_btn_continuer">
+            Continuer la demande sécurisée
+          </a>
+          <div class="secure-note" data-edit-key="simu_secure_note">
+            Paiement immédiat • Mandat SEPA signé • Vérification jours ouvrés
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKS / OFFRES -->
+  <section id="packs" class="packs-section">
+    <div class="container">
+      <h2 data-edit-key="packs_title">Nos offres disponibles</h2>
+
+      <div class="packs-grid">
+        <div class="pack-card">
+          <div class="pack-head">
+            <div class="pack-name" data-edit-key="pack24_name">Avance caution 24h</div>
+            <div class="pack-desc" data-edit-key="pack24_desc">Durée fixe 24 heures</div>
+          </div>
+          <div class="pack-body">
+            <div class="pack-line">
+              <span data-edit-key="pack_label_capital">Capital max</span><span>1 000 €</span>
+            </div>
+            <div class="pack-line">
+              <span data-edit-key="pack_label_taux">Taux indicatif</span><span id="taux24Span">10 %</span>
+            </div>
+            <div class="pack-line">
+              <span data-edit-key="pack_label_dispo">Mise à disposition</span><span>immédiate*</span>
+            </div>
+          </div>
+          <a class="btn-primary full" href="demande.html?duree=24h" data-edit-key="pack24_btn">
+            Choisir 24h
+          </a>
+        </div>
+
+        <div class="pack-card">
+          <div class="pack-head">
+            <div class="pack-name" data-edit-key="pack48_name">Avance caution 48h</div>
+            <div class="pack-desc" data-edit-key="pack48_desc">Durée fixe 48 heures</div>
+          </div>
+          <div class="pack-body">
+            <div class="pack-line">
+              <span data-edit-key="pack_label_capital2">Capital max</span><span>1 000 €</span>
+            </div>
+            <div class="pack-line">
+              <span data-edit-key="pack_label_taux2">Taux indicatif</span><span id="taux48Span">20 %</span>
+            </div>
+            <div class="pack-line">
+              <span data-edit-key="pack_label_dispo2">Mise à disposition</span><span>immédiate*</span>
+            </div>
+          </div>
+          <a class="btn-primary full" href="demande.html?duree=48h" data-edit-key="pack48_btn">
+            Choisir 48h
+          </a>
+        </div>
+
+        <div class="pack-card" id="pack72">
+          <div class="pack-head">
+            <div class="pack-name" data-edit-key="pack72_name">Avance caution 72h</div>
+            <div class="pack-desc" data-edit-key="pack72_desc">Durée fixe 72 heures</div>
+          </div>
+          <div class="pack-body">
+            <div class="pack-line">
+              <span data-edit-key="pack_label_capital3">Capital max</span><span>1 000 €</span>
+            </div>
+            <div class="pack-line">
+              <span data-edit-key="pack_label_taux3">Taux indicatif</span><span id="taux72Span">30 %</span>
+            </div>
+            <div class="pack-line">
+              <span data-edit-key="pack_label_dispo3">Mise à disposition</span><span>immédiate*</span>
+            </div>
+          </div>
+          <a class="btn-primary full" href="demande.html?duree=72h" data-edit-key="pack72_btn">
+            Choisir 72h
+          </a>
+        </div>
+      </div>
+
+      <p class="packs-legal" data-edit-key="packs_legal">
+        * Si jour ouvré • Le taux appliqué est fixé par Garant'is conformément aux dispositions légales.
+      </p>
+    </div>
+  </section>
+
+  <!-- A PROPOS = bloc légal -->
+  <section id="apropos" class="apropos-section">
+    <div class="container apropos-inner">
+      <div class="apropos-card">
+        <h2 data-edit-key="apropos_title">À propos de Garant'is</h2>
+        <p data-edit-key="apropos_l1">Garant'is SAS</p>
+        <p data-edit-key="apropos_l2">SIREN 990&nbsp;323&nbsp;859 — Code APE 6619B</p>
+        <p data-edit-key="apropos_l3">Siège social : 60 rue François 1er, 75008 Paris, FRANCE</p>
+        <p data-edit-key="apropos_l4">Courtage en crédit et financement.</p>
+        <p data-edit-key="apropos_l5">Sous réserve d’acceptation et de capital disponible.</p>
+        <div class="apropos-note" data-edit-key="apropos_note">
+          Service réservé aux personnes majeures.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER LÉGER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <div class="footer-brand" data-edit-key="footer_brand">Garant'is</div>
+        <div class="footer-small" data-edit-key="footer_copyright">
+          © 2025 Garant'is — Tous droits réservés
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-small">
+          <a href="politique-confidentialite.html" data-edit-key="footer_link_confidentialite">
+            Politique de confidentialité
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // -------- Application des textes éditables --------
+    (function () {
+      let texts = {};
+      try {
+        texts = JSON.parse(localStorage.getItem('garantisTexts')) || {};
+      } catch (e) {
+        texts = {};
+      }
+
+      document.querySelectorAll('[data-edit-key]').forEach(function (el) {
+        const key = el.getAttribute('data-edit-key');
+        if (texts[key]) {
+          el.innerHTML = texts[key];
+        }
+      });
+    })();
+
+    // Thème
+    (function(){
+      const t = localStorage.getItem('garantisTheme') || 'green';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+
+    // Burger + overlay
+    (function(){
+      const burger = document.getElementById('burgerBtn');
+      const nav = document.getElementById('mainNav');
+      if(!burger || !nav) return;
+
+      let overlay = document.querySelector('.nav-overlay');
+      if(!overlay){
+        overlay = document.createElement('div');
+        overlay.className = 'nav-overlay';
+        document.body.appendChild(overlay);
+      }
+
+      function openMenu(){
+        nav.classList.add('open');
+        overlay.style.display = 'block';
+      }
+      function closeMenu(){
+        nav.classList.remove('open');
+        overlay.style.display = 'none';
+      }
+
+      burger.addEventListener('click', () => {
+        if(nav.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay.addEventListener('click', closeMenu);
+
+      nav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', closeMenu);
+      });
+    })();
+
+    // -------- Config admin (taux / capital) --------
+    function getConfig(){
+      const raw = localStorage.getItem('garantisConfig');
+      if(!raw) return { taux24:10, taux48:20, taux72:30 };
+      try{
+        const c = JSON.parse(raw);
+        return {
+          taux24: c.taux24 ?? 10,
+          taux48: c.taux48 ?? 20,
+          taux72: c.taux72 ?? 30
+        };
+      }catch(e){
+        return { taux24:10, taux48:20, taux72:30 };
+      }
+    }
+
+    // DOM simulateur
+    const inputMontant = document.getElementById('inputMontant');
+    const inputDuree   = document.getElementById('inputDuree');
+    const inputTaux    = document.getElementById('inputTaux');
+    const errMontant   = document.getElementById('errMontant');
+    const resMontant   = document.getElementById('resMontant');
+    const resFrais     = document.getElementById('resFrais');
+    const resTotal     = document.getElementById('resTotal');
+    const btnCalcule   = document.getElementById('btnCalcule');
+    const goDemande    = document.getElementById('goDemande');
+
+    function euros(n){
+      const num = Number(n) || 0;
+      const s = num.toLocaleString('fr-FR',{maximumFractionDigits:0,minimumFractionDigits:0});
+      return s.replace(/\s*€+\s*$/u,'') + ' €';
+    }
+
+    function rateFor(d,cfg){
+      return d==='24h'?cfg.taux24 : d==='48h'?cfg.taux48 : cfg.taux72;
+    }
+
+    function initSimu(){
+      if(!inputMontant || !inputDuree || !inputTaux) return;
+      const cfg = getConfig();
+      inputTaux.value = rateFor(inputDuree.value, cfg);
+      errMontant.style.display='none';
+      const m = parseFloat(inputMontant.value||'0');
+      const f = m * (parseFloat(inputTaux.value)/100);
+      resMontant.textContent = euros(m);
+      resFrais.textContent   = euros(f);
+      resTotal.textContent   = euros(m+f);
+    }
+    initSimu();
+
+    if(inputDuree){
+      inputDuree.addEventListener('change', ()=>{
+        const cfg = getConfig();
+        inputTaux.value = rateFor(inputDuree.value,cfg);
+      });
+    }
+
+    const EASTER_CODES = [1982];
+
+    if(btnCalcule){
+      btnCalcule.addEventListener('click', ()=>{
+        const montant = parseFloat(inputMontant.value||'0');
+
+        if(EASTER_CODES.includes(montant)){
+          window.location.href='admin.html';
+          return;
+        }
+
+        if(montant>1000 || montant<100 || isNaN(montant)){
+          errMontant.style.display='block';
+          errMontant.textContent="Montant maximum 1 000 € (minimum 100 €). Merci d’ajuster.";
+          return;
+        }
+
+        errMontant.style.display='none';
+        const cfg=getConfig();
+        const taux=rateFor(inputDuree.value,cfg);
+        const frais=montant*(taux/100);
+        const total=montant+frais;
+        inputTaux.value=taux;
+        resMontant.textContent=euros(montant);
+        resFrais.textContent=euros(frais);
+        resTotal.textContent=euros(total);
+      });
+    }
+
+    if(inputMontant && btnCalcule){
+      inputMontant.addEventListener('keydown', e=>{
+        if(e.key==='Enter') btnCalcule.click();
+      });
+    }
+
+    if(goDemande && inputDuree){
+      goDemande.addEventListener('click', e=>{
+        e.preventDefault();
+        const d = inputDuree.value || '24h';
+        window.location.href = `demande.html?duree=${encodeURIComponent(d)}`;
+      });
+    }
+
+    // Layout packs (si impair)
+    function adjustPackLayout(){
+      const cards = document.querySelectorAll('.packs-grid .pack-card');
+      cards.forEach(c=>c.classList.remove('span-2'));
+      if(cards.length % 2 === 1 && window.innerWidth >= 800){
+        cards[cards.length-1].classList.add('span-2');
+      }
+    }
+    adjustPackLayout();
+    window.addEventListener('resize', adjustPackLayout);
+
+    // hook admin
+    window.refreshConfig = () => { initSimu(); };
+  </script>
+</body>
+</html>
